@@ -1,0 +1,494 @@
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("fonts/libre-franklin-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("fonts/courier-prime-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kalam";
+  src: url("fonts/kalam-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --pencil: #1d6a9c;
+  --pencil-deep: #14506f;
+  --ink: #13222e;
+  --graphite: #5c6870;
+  --sheet: #ffffff;
+  --lead: #dfeaf1;
+  --pencil-hand: "Kalam", "Segoe Print", "Bradley Hand", cursive;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 400 1rem/1.55 "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+dl,
+dd,
+pre {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* The desk: the tool itself */
+.desk {
+  padding: 1.25rem var(--gutter) 3.5rem;
+  background: var(--pencil);
+  color: #fff;
+}
+
+.desk a {
+  color: #fff;
+}
+
+.intro,
+.work,
+.use,
+.rules,
+footer {
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+.intro nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.intro h1 {
+  max-width: 18ch;
+  margin-top: 1.75rem;
+  font-size: clamp(2.125rem, 1.4rem + 3.2vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 56ch;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem);
+  grid-template-areas: "tools tools" "sheet notes";
+  gap: 1rem 2.5rem;
+  margin-top: 2.25rem;
+}
+
+.tools {
+  grid-area: tools;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tools button,
+.notes button.fix {
+  border: 1.5px solid #fff;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+}
+
+.tools button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-weight: 600;
+}
+
+.tools button.main {
+  background: #fff;
+  color: var(--pencil-deep);
+}
+
+.tools button:hover:not(:disabled),
+.notes button.fix:hover {
+  background: var(--pencil-deep);
+  color: #fff;
+}
+
+.tools button:disabled {
+  border-color: rgb(255 255 255 / 0.45);
+  color: rgb(255 255 255 / 0.7);
+  cursor: default;
+}
+
+.tools button.main:disabled {
+  background: transparent;
+}
+
+/* Typed copy is double-spaced, so that there is room for the pencil. The marks lie under the text and share its shape. */
+.sheet {
+  grid-area: sheet;
+  display: grid;
+  align-self: start;
+  overflow: hidden;
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.sheet:focus-within {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.marks,
+.sheet textarea {
+  grid-area: 1 / 1;
+  min-height: 24rem;
+  margin: 0;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 2.5rem;
+  border: 0;
+  font: 400 1.0625rem/2.35 "Courier Prime", "Courier New", monospace;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  tab-size: 4;
+}
+
+.marks {
+  color: transparent;
+  pointer-events: none;
+}
+
+/* Positioned, so that it lies above the marks, which are too. */
+.sheet textarea {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  resize: none;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+
+.sheet textarea::placeholder {
+  color: var(--graphite);
+  opacity: 1;
+}
+
+/* Safari on iPhone adds 3 px inside a textarea. */
+@supports (-webkit-touch-callout: none) {
+  .marks {
+    padding-inline: calc(clamp(1rem, 4vw, 3rem) + 3px);
+  }
+}
+
+.mark {
+  position: relative;
+  text-decoration: line-through 1.5px rgb(29 106 156 / 0.7);
+  text-decoration-skip-ink: none;
+}
+
+.mark[data-label]::before {
+  content: attr(data-label);
+  position: absolute;
+  top: -0.95em;
+  left: var(--shift, 0);
+  color: var(--pencil);
+  font: 400 1.0625rem/1 var(--pencil-hand);
+  white-space: pre;
+}
+
+/* A person decides about these, so they are only underlined. */
+.mark.review {
+  text-decoration: underline wavy 1.5px var(--graphite);
+  text-underline-offset: 4px;
+}
+
+.mark.active {
+  background: var(--lead);
+}
+
+.done {
+  animation: done 1.6s ease-out;
+}
+
+@keyframes done {
+  from {
+    background: #9fc9e2;
+  }
+}
+
+/* The notes in the margin */
+.notes {
+  grid-area: notes;
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  padding: 0 0.5rem 0.5rem 0;
+  overflow-y: auto;
+  scrollbar-color: rgb(255 255 255 / 0.6) transparent;
+}
+
+.summary {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.summary span {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.notes ol {
+  list-style: none;
+}
+
+.notes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.75rem;
+  align-items: start;
+  padding: 0.875rem 0.625rem;
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+}
+
+.notes ol li:first-child {
+  margin-top: 1rem;
+}
+
+.notes li.active {
+  background: var(--pencil-deep);
+}
+
+.notes button.change {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.change del {
+  display: block;
+  font: 400 1rem/1.35 "Courier Prime", "Courier New", monospace;
+  text-decoration: line-through 1px rgb(255 255 255 / 0.75);
+}
+
+.review .change del {
+  text-decoration: underline wavy 1.5px;
+  text-underline-offset: 4px;
+}
+
+.change ins {
+  display: block;
+  margin-top: 0.25rem;
+  font: 400 1.25rem/1.25 var(--pencil-hand);
+  text-decoration: none;
+}
+
+.notes button.fix {
+  min-width: 2.75rem;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.notes .why {
+  grid-column: 1 / -1;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* Below the desk */
+.use,
+.rules,
+footer {
+  padding-inline: var(--gutter);
+}
+
+@media (min-width: 83rem) {
+  .use,
+  .rules,
+  footer {
+    padding-inline: 0;
+  }
+}
+
+.use {
+  padding-top: 4rem;
+}
+
+.rules {
+  padding-top: 4.5rem;
+}
+
+h2 {
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem 3rem;
+  margin-top: 1.5rem;
+}
+
+pre {
+  margin-top: 0.75rem;
+  padding: 1rem 1.125rem;
+  overflow-x: auto;
+  background: var(--lead);
+  font: 400 1rem/1.6 "Courier Prime", "Courier New", monospace;
+}
+
+pre code {
+  font: inherit;
+}
+
+.rules > p {
+  max-width: 62ch;
+  margin-top: 0.75rem;
+}
+
+.rules .group {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.75rem 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.rules dl {
+  columns: 2 20rem;
+  column-gap: 2.5rem;
+}
+
+.rules dl > div {
+  break-inside: avoid;
+  padding-bottom: 1.125rem;
+}
+
+.rules dt {
+  font-weight: 600;
+}
+
+.rules dd {
+  color: var(--graphite);
+  font-size: 0.9375rem;
+}
+
+.rules .sources {
+  grid-column: 2;
+  color: var(--graphite);
+  font-size: 0.9375rem;
+}
+
+.rules a,
+footer a {
+  color: var(--pencil);
+}
+
+footer {
+  margin-top: 4rem;
+  padding-block: 2rem 3.5rem;
+}
+
+footer p {
+  max-width: 70ch;
+}
+
+footer p + p {
+  margin-top: 0.5rem;
+  color: var(--graphite);
+  font-size: 0.9375rem;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 56rem) {
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "tools" "sheet" "notes";
+    gap: 1.25rem;
+  }
+
+  .sheet {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .marks,
+  .sheet textarea {
+    min-height: 16rem;
+  }
+
+  .notes {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .rules .group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rules .sources {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done {
+    animation: none;
+  }
+}

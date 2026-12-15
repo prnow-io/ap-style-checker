@@ -1,0 +1,56 @@
+{
+  "name": "ap-style-checker",
+  "version": "0.1.0",
+  "description": "Find and fix AP style mistakes in press releases and news copy. No dependencies, no AI, works offline.",
+  "keywords": [
+    "ap style",
+    "associated press",
+    "press release",
+    "style guide",
+    "linter",
+    "prose",
+    "writing",
+    "journalism",
+    "copy editing",
+    "public relations"
+  ],
+  "homepage": "https://prnow-io.github.io/ap-style-checker/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prnow-io/ap-style-checker.git"
+  },
+  "bugs": "https://github.com/prnow-io/ap-style-checker/issues",
+  "license": "MIT",
+  "author": "PRNow (https://prnow.io)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "ap-style-checker": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "vitest run",
+    "check": "tsc --noEmit -p tsconfig.test.json",
+    "demo": "npm run build && node scripts/serve-demo.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

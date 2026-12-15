@@ -1,0 +1,8 @@
+export type { ApDoc, ApField, ApFinding, ApGrade, ApGroup, ApLevel, ApRange, ApRule, ApSourceId } from "./types.js"
+export { AP_RULES, AP_SOURCES, getApRule } from "./catalog.js"
+export { checkApStyle } from "./check.js"
+export { looksEnglish } from "./language.js"
+export { gradeFor, scoreFindings } from "./score.js"
+export { countApWords } from "./text.js"
+export { checkText, fixText, scoreText } from "./plain-text.js"
+export type { ApTextFinding } from "./plain-text.js"
