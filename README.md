@@ -129,7 +129,7 @@ Before the first version we ran it on 61 published press releases and read every
 
 ## Who makes this
 
-[PRNow](https://prnow.io), where you can write a press release and send it to news sites. New to AP style? Start with our [short explanation](https://prnow.io/terms/ap-style).
+[PRNow](https://prnow.io), where you can write a press release and send it to news sites. New to AP style? Start with our [short explanation](https://prnow.io/terms/ap-style). For more than 50 rules, with AI for the ones that need judgment, use the [AP style checker on PRNow](https://prnow.io/tools/ap-style-checker).
 
 Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). MIT license.
 
